@@ -1,44 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="1038" viewBox="0 0 360 1038" role="img" aria-labelledby="title desc">
-<title id="title">Fábio Marinho — Full-Stack Developer</title><desc id="desc">Terminal profile with original ASCII globe, verified technologies and public GitHub statistics.</desc>
-<rect width="360" height="1038" rx="8" fill="#0c1016"/>
-<rect x=".5" y=".5" width="359" height="1037" rx="8" fill="none" stroke="#263343"/>
-<g font-family="DejaVu Sans Mono, Consolas, monospace" font-size="15" fill="#c9d1dc">
-<text x="24" y="34" fill="#7cadd9" font-size="16" xml:space="preserve">fabio@github:~$</text>
-<text x="204" y="34" fill="#dde6ef" font-size="16" xml:space="preserve">fastfetch</text>
-<path d="M24 53 H336" stroke="#263343"/>
-<text x="24" y="89" fill="#edf3fa" font-size="23" xml:space="preserve">Fábio Marinho</text>
-<text x="24" y="117" fill="#728395" font-size="13" xml:space="preserve">FabioMarinhoDesenvolvedor</text>
-<text x="24" y="156" fill="#7cadd9" font-size="13" xml:space="preserve">Role</text>
-<text x="24" y="179" fill="#c9d1dc" font-size="16" xml:space="preserve">Full-Stack Developer</text>
-<text x="24" y="210" fill="#7cadd9" font-size="13" xml:space="preserve">Location</text>
-<text x="24" y="233" fill="#c9d1dc" font-size="16" xml:space="preserve">São Paulo, Brazil</text>
-<text x="24" y="264" fill="#7cadd9" font-size="13" xml:space="preserve">Focus</text>
-<text x="24" y="287" fill="#c9d1dc" font-size="16" xml:space="preserve">Web applications / APIs / SaaS</text>
-<text x="24" y="325" fill="#7cadd9" font-size="13" xml:space="preserve">Languages</text>
-<text x="24" y="348" fill="#c9d1dc" font-size="16" xml:space="preserve">TypeScript / JavaScript / Rust</text>
-<text x="24" y="379" fill="#7cadd9" font-size="13" xml:space="preserve">Frontend</text>
-<text x="24" y="402" fill="#c9d1dc" font-size="16" xml:space="preserve">React / Next.js / Vite</text>
-<text x="24" y="433" fill="#7cadd9" font-size="13" xml:space="preserve">Backend</text>
-<text x="24" y="456" fill="#c9d1dc" font-size="16" xml:space="preserve">Node.js / NestJS / Prisma</text>
-<text x="24" y="487" fill="#7cadd9" font-size="13" xml:space="preserve">Data</text>
-<text x="24" y="510" fill="#c9d1dc" font-size="16" xml:space="preserve">PostgreSQL / SQLite</text>
-<text x="24" y="541" fill="#7cadd9" font-size="13" xml:space="preserve">Tools</text>
-<text x="24" y="564" fill="#c9d1dc" font-size="16" xml:space="preserve">Git / Docker / Tauri</text>
-<text x="24" y="595" fill="#7cadd9" font-size="13" xml:space="preserve">Environment</text>
-<text x="24" y="618" fill="#c9d1dc" font-size="16" xml:space="preserve">Linux / Windows</text>
-<text x="24" y="660" fill="#7da594" font-size="14" xml:space="preserve">github --public-stats</text>
-<text x="24" y="689" fill="#7cadd9" font-size="13" xml:space="preserve">Repositories</text>
-<text x="24" y="712" fill="#c9d1dc" font-size="16" xml:space="preserve">16 public</text>
-<text x="24" y="743" fill="#7cadd9" font-size="13" xml:space="preserve">Stars</text>
-<text x="24" y="766" fill="#c9d1dc" font-size="16" xml:space="preserve">1 received</text>
-<text x="24" y="797" fill="#7cadd9" font-size="13" xml:space="preserve">Network</text>
-<text x="24" y="820" fill="#c9d1dc" font-size="16" xml:space="preserve">6 followers / 6 following</text>
-<text x="24" y="859" fill="#7da594" font-size="14" xml:space="preserve">languages --by-code-size</text>
-<text x="24" y="887" fill="#c9d1dc" font-size="13" xml:space="preserve">TypeScript 49.8%</text>
-<text x="24" y="910" fill="#c9d1dc" font-size="13" xml:space="preserve">HTML 24.7%</text>
-<text x="24" y="933" fill="#c9d1dc" font-size="13" xml:space="preserve">Ruby 14.5%</text>
-<text x="24" y="956" fill="#c9d1dc" font-size="13" xml:space="preserve">CSS 7.7%</text>
-<text x="24" y="979" fill="#728395" font-size="11" xml:space="preserve">Public, non-fork repos · GitHub Linguist bytes</text>
-<path d="M24 996 H336" stroke="#263343"/>
-<text x="24" y="1018" fill="#728395" font-size="10" xml:space="preserve">updated 2026-12-18 UTC  /  source: api.github.com</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="628" viewBox="0 0 400 628" role="img" aria-labelledby="title-m desc-m">
+  <title id="title-m">Fabio Marinho — Mid-Level Full-Stack Software Engineer</title>
+  <desc id="desc-m">Mobile profile banner for Fabio Marinho.</desc>
+  <defs>
+    <linearGradient id="bg-m" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0C1829"/>
+      <stop offset="60%" stop-color="#132642"/>
+      <stop offset="100%" stop-color="#0E1D33"/>
+    </linearGradient>
+    <radialGradient id="glow-m" cx="85%" cy="10%" r="55%">
+      <stop offset="0%" stop-color="#C16042" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#C16042" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="card-clip-m"><rect width="400" height="628" rx="14"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#card-clip-m)">
+    <rect width="400" height="628" fill="url(#bg-m)"/>
+    <rect width="400" height="628" fill="url(#glow-m)"/>
+
+    <rect width="400" height="46" fill="#0A1423" fill-opacity="0.58"/>
+    <line x1="0" y1="46" x2="400" y2="46" stroke="#CCD6DB" stroke-opacity="0.14"/>
+    <circle cx="32" cy="23" r="8" fill="none" stroke="#D97556" stroke-width="2.8" stroke-dasharray="47 22" stroke-dashoffset="-8" stroke-linecap="round"/><circle cx="37.0" cy="23" r="2.3" fill="#E8D8C5"/>
+    <text x="49" y="27" font-family="JetBrains Mono, Cascadia Code, Consolas, DejaVu Sans Mono, monospace" font-size="11" font-weight="600" letter-spacing="1.2" fill="#F8F6F0">CONNECTIONS HUB</text>
+    <circle cx="290" cy="23" r="3.5" fill="#34D399"/>
+    <text x="299" y="27" font-family="JetBrains Mono, Cascadia Code, Consolas, DejaVu Sans Mono, monospace" font-size="10" font-weight="600" fill="#F8F6F0">OPEN TO WORK</text>
+
+    <text x="20" y="92" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.6" fill="#F8F6F0">Fabio Marinho<tspan fill="#D97556">.</tspan></text>
+    <text x="20" y="116" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E8D8C5">Mid-Level Full-Stack · AI-Assisted Engineering</text>
+    <text x="20" y="142" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-size="11.8" fill="#CCD6DB" fill-opacity="0.9">TypeScript, React, Next.js, Node.js &amp; PostgreSQL</text>
+    <text x="20" y="160" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-size="11.5" fill="#8FA1B5">São Paulo, BR · Spec-driven production systems</text>
+    <line x1="20" y1="182" x2="380" y2="182" stroke="#CCD6DB" stroke-opacity="0.14"/>
+
+    <rect x="20" y="202" width="360" height="46" rx="9" fill="#0A1423" fill-opacity="0.8" stroke="#CCD6DB" stroke-opacity="0.14"/><rect x="20" y="212" width="3" height="26" rx="1.5" fill="#D97556"/><text x="32" y="222" font-family="JetBrains Mono, Cascadia Code, Consolas, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="1.1" fill="#E8D8C5">01 · FRONT-END</text><text x="32" y="239" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#F8F6F0">React 19 · Next.js 16 · Vite · Tailwind · Three.js</text><rect x="20" y="256" width="360" height="46" rx="9" fill="#0A1423" fill-opacity="0.8" stroke="#CCD6DB" stroke-opacity="0.14"/><rect x="20" y="266" width="3" height="26" rx="1.5" fill="#D97556"/><text x="32" y="276" font-family="JetBrains Mono, Cascadia Code, Consolas, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="1.1" fill="#E8D8C5">02 · BACK-END</text><text x="32" y="293" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#F8F6F0">Node.js 22 · NestJS · Fastify · Prisma · REST / RBAC</text><rect x="20" y="310" width="360" height="46" rx="9" fill="#0A1423" fill-opacity="0.8" stroke="#CCD6DB" stroke-opacity="0.14"/><rect x="20" y="320" width="3" height="26" rx="1.5" fill="#D97556"/><text x="32" y="330" font-family="JetBrains Mono, Cascadia Code, Consolas, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="1.1" fill="#E8D8C5">03 · DATA &amp; CLOUD</text><text x="32" y="347" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#F8F6F0">PostgreSQL · SQL Server · SQLite · Docker · Linux · S3</text><rect x="20" y="364" width="360" height="46" rx="9" fill="#0A1423" fill-opacity="0.8" stroke="#CCD6DB" stroke-opacity="0.14"/><rect x="20" y="374" width="3" height="26" rx="1.5" fill="#D97556"/><text x="32" y="384" font-family="JetBrains Mono, Cascadia Code, Consolas, DejaVu Sans Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="1.1" fill="#E8D8C5">04 · MULTI-STACK &amp; AI</text><text x="32" y="401" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#F8F6F0">Rust/Tauri · Python · Rails · Playwright · AI Agents</text>
+    <rect x="20" y="428" width="176" height="46" rx="9" fill="#0A1423" fill-opacity="0.8" stroke="#CCD6DB" stroke-opacity="0.14"/><text x="32" y="451" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#F8F6F0">2,000+</text><text x="32" y="466" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-size="10.2" fill="#8FA1B5">Automated &amp; E2E tests</text><rect x="204" y="428" width="176" height="46" rx="9" fill="#0A1423" fill-opacity="0.8" stroke="#CCD6DB" stroke-opacity="0.14"/><text x="216" y="451" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#F8F6F0">385+</text><text x="216" y="466" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-size="10.2" fill="#8FA1B5">Prod REST endpoints</text><rect x="20" y="482" width="176" height="46" rx="9" fill="#0A1423" fill-opacity="0.8" stroke="#CCD6DB" stroke-opacity="0.14"/><text x="32" y="505" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#F8F6F0">980+</text><text x="32" y="520" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-size="10.2" fill="#8FA1B5">SQL tables mapped</text><rect x="204" y="482" width="176" height="46" rx="9" fill="#0A1423" fill-opacity="0.8" stroke="#CCD6DB" stroke-opacity="0.14"/><text x="216" y="505" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#F8F6F0">C1</text><text x="216" y="520" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-size="10.2" fill="#8FA1B5">Advanced English</text>
+
+    <rect x="20" y="542" width="360" height="58" rx="9" fill="#0A1423" fill-opacity="0.8" stroke="#CCD6DB" stroke-opacity="0.14"/>
+    <defs><clipPath id="lang-clip-mobile"><rect x="32" y="560" width="336" height="9" rx="4.5"/></clipPath></defs>
+  <rect x="32" y="560" width="336" height="9" rx="4.5" fill="#172A45"/>
+  <g clip-path="url(#lang-clip-mobile)">
+  <rect x="32.0" y="560" width="170.0" height="9" fill="#3B82F6"/>
+  <rect x="204.0" y="560" width="84.2" height="9" fill="#D97556"/>
+  <rect x="290.2" y="560" width="49.6" height="9" fill="#E11D48"/>
+  <rect x="341.7" y="560" width="26.3" height="9" fill="#A78BFA"/>
+  </g>
+    <text x="32" y="588" font-family="JetBrains Mono, Cascadia Code, Consolas, DejaVu Sans Mono, monospace" font-size="9.8" fill="#CCD6DB">TypeScript 50%   ·   HTML 25%   ·   Ruby 15%   ·   CSS 8%</text>
+
+    <text x="20" y="617" font-family="JetBrains Mono, Cascadia Code, Consolas, DejaVu Sans Mono, monospace" font-size="9.5" fill="#8FA1B5">connectionshub.com.br</text>
+    <text x="380" y="617" text-anchor="end" font-family="JetBrains Mono, Cascadia Code, Consolas, DejaVu Sans Mono, monospace" font-size="9.5" fill="#8FA1B5">16 public repos · 2026-12-18</text>
+  </g>
+  <rect x="0.75" y="0.75" width="398.5" height="626.5" rx="13.5" fill="none" stroke="#CCD6DB" stroke-opacity="0.22" stroke-width="1.5"/>
+</svg>
