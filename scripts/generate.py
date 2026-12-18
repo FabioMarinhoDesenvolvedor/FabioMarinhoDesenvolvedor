@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Generate Connections Hub-styled GitHub profile SVGs using public GitHub data only.
+"""Generate minimalist editorial GitHub profile header SVGs.
 Pure Python standard library — no external fonts, scripts, or foreignObject."""
 import argparse
-import html
 import json
 import os
 import time
@@ -14,31 +13,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 USER = "FabioMarinhoDesenvolvedor"
 
-# Official Connections Hub palette (tokens.css)
-NAVY_DEEP = "#0C1829"
-NAVY_MID = "#132642"
+# Official Connections Hub tokens (tokens.css)
+BG = "#0D1829"
 NAVY = "#183255"
-CARD_BG = "#0A1423"
 TERRACOTTA = "#C16042"
-TERRACOTTA_HI = "#D97556"
-SAND = "#E8D8C5"
 OFF_WHITE = "#F8F6F0"
 MIST = "#CCD6DB"
-SLATE = "#8FA1B5"
-EMERALD = "#34D399"
+SLATE = "#8B9CB0"
 
-LANG_COLORS = {
-    "TypeScript": "#3B82F6",
-    "JavaScript": "#EAB308",
-    "HTML": "#D97556",
-    "Ruby": "#E11D48",
-    "CSS": "#A78BFA",
-    "Rust": "#F97316",
-    "Python": "#22C55E",
-    "Shell": "#14B8A6",
-    "Dockerfile": "#38BDF8",
-    "SCSS": "#EC4899",
-}
+# Exact official Connections Hub symbol geometry (viewBox 0 0 632.23 632.23)
+SYMBOL_PATH = (
+    "M395.51,434.35c-29.54,20.64-67.18,30.5-107.2,23.84-59.7-9.92-106.8-56.62-117.15-116.25"
+    "-15.79-90.99,53.83-169.96,141.89-169.96,31.88,0,61.35,10.35,85.22,27.88,12.89,9.47,30.73,"
+    "8.21,42.04-3.1l.36-.36c13.95-13.95,12.25-37.06-3.63-48.76-31.08-22.91-68.73-37.43-109.6"
+    "-40.21-126.89-8.62-232.4,97.56-222.98,224.39,8.03,108.18,98.35,193.46,208.59,193.46,"
+    "44.46,0,85.67-13.87,119.56-37.52,18.33-12.79,18.64-39.81.58-52.98h0c-11.18-8.15-26.33"
+    "-8.37-37.68-.45Z"
+)
 
 
 def api(path: str):
@@ -84,286 +75,70 @@ def collect():
     )
 
 
-def esc(val) -> str:
-    return html.escape(str(val))
-
-
-def top_languages(data: dict, limit: int = 5):
-    langs = data.get("languages") or {}
-    total = sum(langs.values())
-    if not total:
-        return []
-    items = list(langs.items())[:limit]
-    return [(k, v / total * 100.0, LANG_COLORS.get(k, SLATE)) for k, v in items]
-
-
-def lang_bar_svg(items, x: float, y: float, w: float, h: float, clip_id: str) -> str:
-    if not items:
-        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{h/2}" fill="{NAVY}"/>'
-    parts = [
-        f'<defs><clipPath id="{clip_id}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{h/2}"/></clipPath></defs>',
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{h/2}" fill="#172A45"/>',
-        f'<g clip-path="url(#{clip_id})">',
-    ]
-    total_pct = sum(p for _, p, _ in items)
-    cursor = x
-    gap = 2.0
-    usable_w = max(0.0, w - gap * max(0, len(items) - 1))
-    for i, (_, pct, color) in enumerate(items):
-        seg_w = usable_w * (pct / total_pct) if total_pct else 0
-        if i == len(items) - 1:
-            seg_w = max(seg_w, (x + w) - cursor)
-        parts.append(f'<rect x="{cursor:.1f}" y="{y}" width="{max(seg_w, 2.0):.1f}" height="{h}" fill="{color}"/>')
-        cursor += seg_w + gap
-    parts.append("</g>")
-    return "\n  ".join(parts)
-
-
-def logo_mark_svg(cx: float, cy: float, r: float = 10.5) -> str:
-    """Minimal geometric Connections Hub-inspired open C-ring + terracotta accent dot."""
-    return (
-        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{TERRACOTTA_HI}" '
-        f'stroke-width="2.8" stroke-dasharray="47 22" stroke-dashoffset="-8" stroke-linecap="round"/>'
-        f'<circle cx="{cx + r * 0.62:.1f}" cy="{cy}" r="2.3" fill="{SAND}"/>'
-    )
-
-
-def render_desktop(data: dict) -> str:
-    w, h = 1040, 444
-    langs = top_languages(data, limit=4)
+def render_desktop() -> str:
+    w, h = 1040, 204
     sans = "Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif"
     mono = "JetBrains Mono, Cascadia Code, Consolas, DejaVu Sans Mono, monospace"
 
-    # Blueprint drafting grid lines
-    grid = []
-    for gx in range(64, w, 64):
-        grid.append(f'<line x1="{gx}" y1="54" x2="{gx}" y2="{h}" stroke="{MIST}" stroke-opacity="0.045"/>')
-    for gy in range(118, h, 64):
-        grid.append(f'<line x1="0" y1="{gy}" x2="{w}" y2="{gy}" stroke="{MIST}" stroke-opacity="0.045"/>')
-
-    # Stack bento cards (2x2 on left)
-    stack_cards = [
-        ("01 · FRONT-END", "React 19 · Next.js 16 · Vite", "Tailwind CSS · TanStack Query · Three.js"),
-        ("02 · BACK-END", "Node.js 22 · NestJS · Fastify", "Prisma · Zod · REST · OpenAPI · RBAC"),
-        ("03 · DATA & CLOUD", "PostgreSQL · SQL Server · SQLite", "Docker · Linux · Proxmox · AWS S3"),
-        ("04 · MULTI-STACK & AI", "Rust · Tauri 2 · Python · Rails", "Playwright E2E · Agentic Workflows · MCP"),
-    ]
-    bento_svg = []
-    for idx, (label, line1, line2) in enumerate(stack_cards):
-        col = idx % 2
-        row = idx // 2
-        bx = 34 + col * 288
-        by = 232 + row * 88
-        bento_svg.append(
-            f'<rect x="{bx}" y="{by}" width="274" height="76" rx="10" fill="{CARD_BG}" fill-opacity="0.78" '
-            f'stroke="{MIST}" stroke-opacity="0.14"/>'
-            f'<rect x="{bx}" y="{by + 14}" width="3" height="16" rx="1.5" fill="{TERRACOTTA_HI}"/>'
-            f'<text x="{bx + 14}" y="{by + 26}" font-family="{mono}" font-size="10.5" font-weight="600" '
-            f'letter-spacing="1.2" fill="{SAND}">{esc(label)}</text>'
-            f'<text x="{bx + 14}" y="{by + 47}" font-family="{sans}" font-size="12.5" font-weight="600" '
-            f'fill="{OFF_WHITE}">{esc(line1)}</text>'
-            f'<text x="{bx + 14}" y="{by + 64}" font-family="{sans}" font-size="11.2" '
-            f'fill="{SLATE}">{esc(line2)}</text>'
-        )
-
-    # Right column: 2x2 Production Footprint cards
-    metrics = [
-        ("2,000+", "Automated & E2E tests"),
-        ("385+", "Production REST endpoints"),
-        ("980+", "SQL tables modeled & mapped"),
-        ("C1", "Advanced English · Remote"),
-    ]
-    metric_svg = []
-    for idx, (num, sub) in enumerate(metrics):
-        col = idx % 2
-        row = idx // 2
-        mx = 640 + col * 188
-        my = 104 + row * 80
-        metric_svg.append(
-            f'<rect x="{mx}" y="{my}" width="176" height="68" rx="10" fill="{CARD_BG}" fill-opacity="0.78" '
-            f'stroke="{MIST}" stroke-opacity="0.14"/>'
-            f'<text x="{mx + 14}" y="{my + 33}" font-family="{sans}" font-size="22" font-weight="700" '
-            f'letter-spacing="-0.4" fill="{OFF_WHITE}">{esc(num)}</text>'
-            f'<text x="{mx + 14}" y="{my + 53}" font-family="{sans}" font-size="10.8" '
-            f'fill="{SLATE}">{esc(sub)}</text>'
-        )
-
-    # Language legend (2x2 below bar)
-    lang_legend = []
-    for idx, (lname, pct, color) in enumerate(langs):
-        col = idx % 2
-        row = idx // 2
-        lx = 654 + col * 176
-        ly = 349 + row * 24
-        lang_legend.append(
-            f'<circle cx="{lx + 5}" cy="{ly - 4}" r="4" fill="{color}"/>'
-            f'<text x="{lx + 16}" y="{ly}" font-family="{sans}" font-size="11.8" font-weight="600" fill="{OFF_WHITE}">{esc(lname)}</text>'
-            f'<text x="{lx + 152}" y="{ly}" text-anchor="end" font-family="{mono}" font-size="11" fill="{SLATE}">{pct:.1f}%</text>'
-        )
-
-    bar_svg = lang_bar_svg(langs, 654, 316, 336, 10, "lang-clip-desktop")
+    # Official symbol scaled cleanly to 76x76 on the right (76 / 632.23 = 0.1202)
+    sym_x, sym_y, sym_s = 918, 44, 0.1202
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title desc">
-  <title id="title">Fabio Marinho — Mid-Level Full-Stack Software Engineer</title>
-  <desc id="desc">Connections Hub styled developer profile banner for Fabio Marinho featuring core stack, production metrics, and public GitHub language breakdown.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{NAVY_DEEP}"/>
-      <stop offset="55%" stop-color="{NAVY_MID}"/>
-      <stop offset="100%" stop-color="#0E1D33"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="86%" cy="14%" r="52%">
-      <stop offset="0%" stop-color="{TERRACOTTA}" stop-opacity="0.22"/>
-      <stop offset="60%" stop-color="{TERRACOTTA}" stop-opacity="0.04"/>
-      <stop offset="100%" stop-color="{TERRACOTTA}" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow-blue" cx="12%" cy="88%" r="48%">
-      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="card-clip"><rect width="{w}" height="{h}" rx="16"/></clipPath>
-  </defs>
+  <title id="title">Fabio Marinho — Full-Stack Software Engineer</title>
+  <desc id="desc">Minimalist editorial header for Fabio Marinho, Full-Stack Software Engineer in São Paulo.</desc>
+  <rect width="{w}" height="{h}" rx="12" fill="{BG}"/>
 
-  <g clip-path="url(#card-clip)">
-    <rect width="{w}" height="{h}" fill="url(#bg)"/>
-    <rect width="{w}" height="{h}" fill="url(#glow)"/>
-    <rect width="{w}" height="{h}" fill="url(#glow-blue)"/>
-    {"".join(grid)}
-
-    <!-- Top Chrome Bar -->
-    <rect width="{w}" height="54" fill="{CARD_BG}" fill-opacity="0.55"/>
-    <line x1="0" y1="54" x2="{w}" y2="54" stroke="{MIST}" stroke-opacity="0.14"/>
-    {logo_mark_svg(44, 27, 9.5)}
-    <text x="64" y="31" font-family="{mono}" font-size="12" font-weight="600" letter-spacing="1.4" fill="{OFF_WHITE}">CONNECTIONS HUB</text>
-    <text x="206" y="31" font-family="{mono}" font-size="11.5" fill="{SLATE}">/  @{USER}</text>
-
-    <!-- Status Pill -->
-    <rect x="668" y="13" width="336" height="28" rx="14" fill="{NAVY}" fill-opacity="0.85" stroke="{MIST}" stroke-opacity="0.2"/>
-    <circle cx="685" cy="27" r="4" fill="{EMERALD}"/>
-    <text x="698" y="31" font-family="{mono}" font-size="10.8" font-weight="600" letter-spacing="0.6" fill="{OFF_WHITE}">OPEN TO FULL-STACK ROLES · SÃO PAULO, BR</text>
-
-    <!-- Vertical Architectural Divider -->
-    <line x1="618" y1="74" x2="618" y2="404" stroke="{MIST}" stroke-opacity="0.14"/>
-
-    <!-- Left Hero Identity -->
-    <text x="34" y="114" font-family="{sans}" font-size="38" font-weight="700" letter-spacing="-0.8" fill="{OFF_WHITE}">Fabio Marinho<tspan fill="{TERRACOTTA_HI}">.</tspan></text>
-    <text x="34" y="142" font-family="{sans}" font-size="15.5" font-weight="600" fill="{SAND}">Mid-Level Full-Stack Software Engineer  ·  AI-Assisted Engineering</text>
-    <text x="34" y="172" font-family="{sans}" font-size="13" fill="{MIST}" fill-opacity="0.9">Building production platforms end-to-end with TypeScript, React, Next.js, Node.js &amp; PostgreSQL.</text>
-    <text x="34" y="192" font-family="{sans}" font-size="13" fill="{SLATE}">Spec-driven AI agent workflows · Security-first RBAC &amp; migrations · Automated E2E verification.</text>
-    <line x1="34" y1="212" x2="596" y2="212" stroke="{MIST}" stroke-opacity="0.12"/>
-
-    <!-- Stack Bento Grid -->
-    {"".join(bento_svg)}
-
-    <!-- Right Column: Production Footprint -->
-    <text x="640" y="91" font-family="{mono}" font-size="10.8" font-weight="600" letter-spacing="1.6" fill="{SAND}">PRODUCTION FOOTPRINT</text>
-    {"".join(metric_svg)}
-
-    <!-- Right Column: Public GitHub Languages Card -->
-    <rect x="640" y="274" width="364" height="122" rx="10" fill="{CARD_BG}" fill-opacity="0.78" stroke="{MIST}" stroke-opacity="0.14"/>
-    <text x="654" y="298" font-family="{mono}" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="{SAND}">PUBLIC CODEBASE · GITHUB LINGUIST</text>
-    {bar_svg}
-    {"".join(lang_legend)}
-
-    <!-- Bottom Hairline Footer -->
-    <line x1="34" y1="414" x2="{w - 34}" y2="414" stroke="{MIST}" stroke-opacity="0.12"/>
-    <text x="34" y="432" font-family="{mono}" font-size="10.5" fill="{SLATE}">connectionshub.com.br  ·  linkedin.com/in/fabiomarinhodesenvolvedor</text>
-    <text x="{w - 34}" y="432" text-anchor="end" font-family="{mono}" font-size="10.5" fill="{SLATE}">{data['repos']} public repos  ·  synced {esc(data['updated'])} UTC</text>
+  <!-- Official Connections Hub mark (quiet, top-right) -->
+  <g transform="translate({sym_x}, {sym_y}) scale({sym_s})">
+    <rect width="632.23" height="632.23" rx="162.68" ry="162.68" fill="{NAVY}"/>
+    <circle cx="495.88" cy="364.18" r="32.47" fill="{TERRACOTTA}"/>
+    <path d="{SYMBOL_PATH}" fill="{OFF_WHITE}" fill-opacity="0.92"/>
   </g>
-  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="15.5" fill="none" stroke="{MIST}" stroke-opacity="0.22" stroke-width="1.5"/>
+
+  <!-- Editorial Typography -->
+  <text x="48" y="54" font-family="{mono}" font-size="11.5" font-weight="500" letter-spacing="2.2" fill="{SLATE}">FULL-STACK SOFTWARE ENGINEER  ·  SÃO PAULO, BR</text>
+  <text x="46" y="114" font-family="{sans}" font-size="46" font-weight="700" letter-spacing="-1.2" fill="{OFF_WHITE}">Fabio Marinho<tspan fill="{TERRACOTTA}">.</tspan></text>
+
+  <!-- Single Architectural Hairline -->
+  <line x1="48" y1="146" x2="{w - 48}" y2="146" stroke="{MIST}" stroke-opacity="0.16" stroke-width="1"/>
+
+  <!-- Quiet Bottom Metadata Row -->
+  <text x="48" y="176" font-family="{sans}" font-size="13.5" font-weight="500" fill="{MIST}" fill-opacity="0.86">TypeScript · React · Next.js · Node.js · PostgreSQL · Rust · AI-Assisted Engineering</text>
+  <text x="{w - 48}" y="176" text-anchor="end" font-family="{mono}" font-size="12" fill="{SLATE}">connectionshub.com.br</text>
+
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="11.5" fill="none" stroke="{MIST}" stroke-opacity="0.14"/>
 </svg>
 '''
 
 
-def render_mobile(data: dict) -> str:
-    w, h = 400, 628
-    langs = top_languages(data, limit=4)
+def render_mobile() -> str:
+    w, h = 400, 196
     sans = "Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif"
     mono = "JetBrains Mono, Cascadia Code, Consolas, DejaVu Sans Mono, monospace"
 
-    stack_cards = [
-        ("01 · FRONT-END", "React 19 · Next.js 16 · Vite · Tailwind · Three.js"),
-        ("02 · BACK-END", "Node.js 22 · NestJS · Fastify · Prisma · REST / RBAC"),
-        ("03 · DATA & CLOUD", "PostgreSQL · SQL Server · SQLite · Docker · Linux · S3"),
-        ("04 · MULTI-STACK & AI", "Rust/Tauri · Python · Rails · Playwright · AI Agents"),
-    ]
-    bento_svg = []
-    for idx, (label, line1) in enumerate(stack_cards):
-        by = 202 + idx * 54
-        bento_svg.append(
-            f'<rect x="20" y="{by}" width="360" height="46" rx="9" fill="{CARD_BG}" fill-opacity="0.8" '
-            f'stroke="{MIST}" stroke-opacity="0.14"/>'
-            f'<rect x="20" y="{by + 10}" width="3" height="26" rx="1.5" fill="{TERRACOTTA_HI}"/>'
-            f'<text x="32" y="{by + 20}" font-family="{mono}" font-size="9.5" font-weight="600" letter-spacing="1.1" fill="{SAND}">{esc(label)}</text>'
-            f'<text x="32" y="{by + 37}" font-family="{sans}" font-size="11.5" font-weight="600" fill="{OFF_WHITE}">{esc(line1)}</text>'
-        )
-
-    metrics = [
-        ("2,000+", "Automated & E2E tests"),
-        ("385+", "Prod REST endpoints"),
-        ("980+", "SQL tables mapped"),
-        ("C1", "Advanced English"),
-    ]
-    metric_svg = []
-    for idx, (num, sub) in enumerate(metrics):
-        col = idx % 2
-        row = idx // 2
-        mx = 20 + col * 184
-        my = 428 + row * 54
-        metric_svg.append(
-            f'<rect x="{mx}" y="{my}" width="176" height="46" rx="9" fill="{CARD_BG}" fill-opacity="0.8" '
-            f'stroke="{MIST}" stroke-opacity="0.14"/>'
-            f'<text x="{mx + 12}" y="{my + 23}" font-family="{sans}" font-size="16" font-weight="700" fill="{OFF_WHITE}">{esc(num)}</text>'
-            f'<text x="{mx + 12}" y="{my + 38}" font-family="{sans}" font-size="10.2" fill="{SLATE}">{esc(sub)}</text>'
-        )
-
-    bar_svg = lang_bar_svg(langs, 32, 560, 336, 9, "lang-clip-mobile")
-    legend = "   ·   ".join(f"{k} {p:.0f}%" for k, p, _ in langs)
+    # Official symbol scaled to 44x44 (44 / 632.23 = 0.0696)
+    sym_x, sym_y, sym_s = 332, 24, 0.0696
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title-m desc-m">
-  <title id="title-m">Fabio Marinho — Mid-Level Full-Stack Software Engineer</title>
-  <desc id="desc-m">Mobile profile banner for Fabio Marinho.</desc>
-  <defs>
-    <linearGradient id="bg-m" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{NAVY_DEEP}"/>
-      <stop offset="60%" stop-color="{NAVY_MID}"/>
-      <stop offset="100%" stop-color="#0E1D33"/>
-    </linearGradient>
-    <radialGradient id="glow-m" cx="85%" cy="10%" r="55%">
-      <stop offset="0%" stop-color="{TERRACOTTA}" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="{TERRACOTTA}" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="card-clip-m"><rect width="{w}" height="{h}" rx="14"/></clipPath>
-  </defs>
+  <title id="title-m">Fabio Marinho — Full-Stack Software Engineer</title>
+  <desc id="desc-m">Minimalist mobile editorial header for Fabio Marinho.</desc>
+  <rect width="{w}" height="{h}" rx="12" fill="{BG}"/>
 
-  <g clip-path="url(#card-clip-m)">
-    <rect width="{w}" height="{h}" fill="url(#bg-m)"/>
-    <rect width="{w}" height="{h}" fill="url(#glow-m)"/>
-
-    <rect width="{w}" height="46" fill="{CARD_BG}" fill-opacity="0.58"/>
-    <line x1="0" y1="46" x2="{w}" y2="46" stroke="{MIST}" stroke-opacity="0.14"/>
-    {logo_mark_svg(32, 23, 8)}
-    <text x="49" y="27" font-family="{mono}" font-size="11" font-weight="600" letter-spacing="1.2" fill="{OFF_WHITE}">CONNECTIONS HUB</text>
-    <circle cx="290" cy="23" r="3.5" fill="{EMERALD}"/>
-    <text x="299" y="27" font-family="{mono}" font-size="10" font-weight="600" fill="{OFF_WHITE}">OPEN TO WORK</text>
-
-    <text x="20" y="92" font-family="{sans}" font-size="30" font-weight="700" letter-spacing="-0.6" fill="{OFF_WHITE}">Fabio Marinho<tspan fill="{TERRACOTTA_HI}">.</tspan></text>
-    <text x="20" y="116" font-family="{sans}" font-size="12.5" font-weight="600" fill="{SAND}">Mid-Level Full-Stack · AI-Assisted Engineering</text>
-    <text x="20" y="142" font-family="{sans}" font-size="11.8" fill="{MIST}" fill-opacity="0.9">TypeScript, React, Next.js, Node.js &amp; PostgreSQL</text>
-    <text x="20" y="160" font-family="{sans}" font-size="11.5" fill="{SLATE}">São Paulo, BR · Spec-driven production systems</text>
-    <line x1="20" y1="182" x2="380" y2="182" stroke="{MIST}" stroke-opacity="0.14"/>
-
-    {"".join(bento_svg)}
-    {"".join(metric_svg)}
-
-    <rect x="20" y="542" width="360" height="58" rx="9" fill="{CARD_BG}" fill-opacity="0.8" stroke="{MIST}" stroke-opacity="0.14"/>
-    {bar_svg}
-    <text x="32" y="588" font-family="{mono}" font-size="9.8" fill="{MIST}">{esc(legend)}</text>
-
-    <text x="20" y="617" font-family="{mono}" font-size="9.5" fill="{SLATE}">connectionshub.com.br</text>
-    <text x="380" y="617" text-anchor="end" font-family="{mono}" font-size="9.5" fill="{SLATE}">{data['repos']} public repos · {esc(data['updated'])}</text>
+  <g transform="translate({sym_x}, {sym_y}) scale({sym_s})">
+    <rect width="632.23" height="632.23" rx="162.68" ry="162.68" fill="{NAVY}"/>
+    <circle cx="495.88" cy="364.18" r="32.47" fill="{TERRACOTTA}"/>
+    <path d="{SYMBOL_PATH}" fill="{OFF_WHITE}" fill-opacity="0.92"/>
   </g>
-  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="13.5" fill="none" stroke="{MIST}" stroke-opacity="0.22" stroke-width="1.5"/>
+
+  <text x="24" y="42" font-family="{mono}" font-size="10" font-weight="500" letter-spacing="1.6" fill="{SLATE}">FULL-STACK ENGINEER · SP, BR</text>
+  <text x="23" y="92" font-family="{sans}" font-size="34" font-weight="700" letter-spacing="-0.8" fill="{OFF_WHITE}">Fabio Marinho<tspan fill="{TERRACOTTA}">.</tspan></text>
+
+  <line x1="24" y1="118" x2="{w - 24}" y2="118" stroke="{MIST}" stroke-opacity="0.16" stroke-width="1"/>
+
+  <text x="24" y="145" font-family="{sans}" font-size="12" font-weight="500" fill="{MIST}" fill-opacity="0.88">TypeScript · React · Next.js · Node.js · PostgreSQL</text>
+  <text x="24" y="171" font-family="{mono}" font-size="11" fill="{SLATE}">connectionshub.com.br</text>
+
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="11.5" fill="none" stroke="{MIST}" stroke-opacity="0.14"/>
 </svg>
 '''
 
@@ -376,8 +151,8 @@ def main():
     stats_path = ROOT / "assets/stats.json"
     data = json.loads(stats_path.read_text(encoding="utf-8")) if args.offline else collect()
     outputs = {
-        ROOT / "assets/terminal.svg": render_desktop(data),
-        ROOT / "assets/terminal-mobile.svg": render_mobile(data),
+        ROOT / "assets/terminal.svg": render_desktop(),
+        ROOT / "assets/terminal-mobile.svg": render_mobile(),
         stats_path: json.dumps(data, indent=2) + "\n",
     }
     for path, content in outputs.items():
